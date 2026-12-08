@@ -1,9 +1,9 @@
 """Live engine service for PreSwap Check.
 
 Computes one watchlist coin at a time from the CoinGecko Pro API using the
-VERBATIM production Stoch RSI functions in the screener project's
+VERBATIM production Stoch RSI functions in this repo's vendored copy at
 engine/stoch_engine.py (imported, never re-implemented) — the same approach
-as hackathon-long-tail/backend/engine_service.py, whose per-coin computation
+as the screener project's backend/engine_service.py, whose per-coin computation
 this mirrors exactly: 365d market_chart by contract address, Monday-start
 weekly resample, partial-candle headline values, 24h change from the hourly
 (days=2) series, the 5-criteria scorecard, rating, and tier.
@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ENGINE_DIR = ROOT_DIR.parent / "hackathon-long-tail" / "engine"
+ENGINE_DIR = ROOT_DIR / "engine"
 if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
