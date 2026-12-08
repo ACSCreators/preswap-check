@@ -59,7 +59,7 @@ Tokens are identified by their **Solana contract/mint addresses**, which route e
 ## What was built during the hackathon (Dec 1–15, 2026)
 
 - The FastAPI + vanilla-frontend scaffold for the check-by-symbol / check-by-address verdict page (scorecard, rating & tier, daily/weekly Stoch RSI, plain-language verdict sentence).
-- Live CoinGecko Pro wiring (`backend/live_service.py`): the verified Stochastic RSI engine from the screener project, imported and pointed at the Pro API, with per-coin caching and mock fallback.
+- Live CoinGecko Pro wiring (`backend/live_service.py`): the verified Stochastic RSI engine, vendored verbatim in this repo's `engine/` folder, imported and pointed at the Pro API, with per-coin caching and mock fallback.
 - The deterministic verdict templates in `live_service.py`, keyed strictly on each coin's actual criteria hits, tier, and Stoch RSI values.
 
 ## Attribution
