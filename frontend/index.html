@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreSwap Check — Check Before You Swap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>PreSwap Check</h1>
+          <p class="tagline">Paste a token contract address or tap a watchlist coin before you swap.</p>
+        </div>
+      </div>
+      <span class="mode-pill" id="modePill" title="Scaffold running against data/mock.json">MOCK MODE</span>
+    </header>
+
+    <main>
+      <section class="search-panel" aria-label="Token lookup">
+        <form id="checkForm" class="search-form" autocomplete="off">
+          <label for="tokenInput" class="sr-only">Token contract address or symbol</label>
+          <div class="input-group">
+            <input
+              id="tokenInput"
+              name="token"
+              type="text"
+              placeholder="Paste Solana or Base contract address (or symbol like SOL, VIRTUAL, ANSEM)..."
+              spellcheck="false"
+            />
+            <button type="button" id="pasteBtn" class="btn btn-ghost" title="Paste from clipboard">
+              Paste
+            </button>
+            <button type="submit" id="checkBtn" class="btn btn-primary">
+              Check
+            </button>
+          </div>
+          <p id="clipboardNote" class="helper-note" aria-live="polite"></p>
+        </form>
+
+        <div class="watchlist-section">
+          <div class="watchlist-header">
+            <span class="section-label">Watchlist</span>
+            <span class="watchlist-legend">
+              <span class="mock-dot" aria-hidden="true"></span> Mock fixture loaded
+            </span>
+          </div>
+          <div id="watchlistChips" class="chip-grid" role="list"></div>
+        </div>
+      </section>
+
+      <section id="resultArea" class="result-area" aria-live="polite">
+        <!-- Verdict card or stub notice rendered by app.js -->
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cg-link"
+        >Data by CoinGecko</a>
+        <span class="sep">·</span>
+        <span>Long Tail CoinGecko x Superteam Hackathon (Dec 1–15, 2026)</span>
+      </p>
+      <p class="disclaimer">
+        Informational momentum scorecard only — not financial advice. Sample payloads labeled <strong>MOCK</strong>.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
