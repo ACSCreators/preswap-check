@@ -16,7 +16,7 @@
           <p class="tagline">Paste a token contract address or tap a watchlist coin before you swap.</p>
         </div>
       </div>
-      <span class="mode-pill" id="modePill" title="Scaffold running against data/mock.json">MOCK MODE</span>
+      <span class="mode-pill" id="modePill" title="Live CoinGecko data; labeled fallback only if a live compute fails">LIVE DATA</span>
     </header>
 
     <main>
@@ -44,9 +44,7 @@
         <div class="watchlist-section">
           <div class="watchlist-header">
             <span class="section-label">Watchlist</span>
-            <span class="watchlist-legend">
-              <span class="mock-dot" aria-hidden="true"></span> Mock fixture loaded
-            </span>
+            <span class="watchlist-legend">Live CoinGecko data · 19 coins</span>
           </div>
           <div id="watchlistChips" class="chip-grid" role="list"></div>
         </div>
@@ -69,7 +67,7 @@
         <span>Long Tail CoinGecko x Superteam Hackathon (Dec 1–15, 2026)</span>
       </p>
       <p class="disclaimer">
-        Informational momentum scorecard only — not financial advice. Sample payloads labeled <strong>MOCK</strong>.
+        Informational momentum scorecard only — not financial advice. If a live compute ever fails, the fallback is labeled <strong>MOCK DATA</strong> on the card.
       </p>
     </footer>
   </div>

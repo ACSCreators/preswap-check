@@ -16,6 +16,8 @@
     { symbol: "KMNO", address: "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS" },
     { symbol: "JUP", address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" },
     { symbol: "MET", address: "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL" },
+    { symbol: "JTO", address: "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL" },
+    { symbol: "PYTH", address: "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3" },
     { symbol: "MIHAO", address: "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump" },
     { symbol: "ZEC", address: "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS", hasMock: true },
     { symbol: "BTC", address: "BTC", chain: "Bitcoin", hasMock: true },
@@ -107,14 +109,11 @@
       btn.dataset.address = item.address;
       btn.title = `${item.symbol} — ${item.address}`;
 
-      const dotHtml = item.hasMock
-        ? '<span class="mock-dot" aria-hidden="true"></span>'
-        : "";
       const chainHtml = item.chain
         ? `<span class="chip-chain">(${escapeHtml(item.chain)})</span>`
         : "";
 
-      btn.innerHTML = `${dotHtml}<span>${escapeHtml(item.symbol)}</span>${chainHtml}`;
+      btn.innerHTML = `<span>${escapeHtml(item.symbol)}</span>${chainHtml}`;
       btn.addEventListener("click", () => {
         tokenInput.value = item.address;
         clipboardNote.textContent = "";
@@ -142,7 +141,7 @@
 
     const heading = matchedWatch
       ? `${matchedWatch.symbol} — Live Engine Pending`
-      : "Token Not Found in Mock Fixtures";
+      : "Token Not in Watchlist";
 
     const addressLine = matchedWatch
       ? `<div class="token-address">${escapeHtml(matchedWatch.address)}${matchedWatch.chain ? ` (${escapeHtml(matchedWatch.chain)})` : ""}</div>`
@@ -152,7 +151,7 @@
       <div class="notice-card">
         <div class="token-title-row">
           <h2>${escapeHtml(heading)}</h2>
-          <span class="mock-badge">MOCK STUB</span>
+          <span class="mock-badge">NO VERDICT</span>
         </div>
         ${addressLine}
         <p>${escapeHtml(detail)}</p>
@@ -161,17 +160,17 @@
           <span>
             <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" class="cg-link">Data by CoinGecko</a>
           </span>
-          <span>Source: mock stub</span>
+          <span>Source: no live verdict for this token</span>
         </div>
       </div>
     `;
 
     const quick = document.getElementById("quickMockActions");
-    WATCHLIST.filter((item) => item.hasMock).forEach((item) => {
+    WATCHLIST.slice(0, 6).forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn btn-ghost";
-      btn.textContent = `Load mock: ${item.symbol}`;
+      btn.textContent = `Try: ${item.symbol}`;
       btn.addEventListener("click", () => {
         tokenInput.value = item.address;
         runCheck(item.address, true);
