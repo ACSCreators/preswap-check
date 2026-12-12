@@ -1,6 +1,6 @@
 # PreSwap Check
 
-**PreSwap Check** is a pre-swap momentum check for Solana (and long-tail) swappers. Paste a watchlist token's contract address — or tap a watchlist coin — before swapping to get one plain-language verdict page. Live coverage is the 17-coin watchlist; addresses or symbols outside it return a 404 rather than invented data (any-token support is a later step).
+**PreSwap Check** is a pre-swap momentum check for Solana (and long-tail) swappers. Paste a watchlist token's contract address — or tap a watchlist coin — before swapping to get one plain-language verdict page. Live coverage is the 19-coin watchlist; addresses or symbols outside it return a 404 rather than invented data (any-token support is a later step).
 
 - **5-criteria momentum scorecard**: oversold, weekly zero hit, daily zero hit, red day, and bullish divergence
 - **Rating & tier**: `5/5 Strong Buy`, `4/5 Buy`, `3/5 Lean Buy`, `2/5 Hold`, `1/5 Watch`, `0/5 No Signal` (`none` / `minor` / `buy signal` / `major`)
